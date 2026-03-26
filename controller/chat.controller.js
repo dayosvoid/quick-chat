@@ -56,9 +56,9 @@ const handleGetAllChat = async(req,res) =>{
         }
 
         return res.status(200).json({
-            sucess:true,
+            success:true,
             message:`All ${req.user.id} chats`,
-            data:allChat
+            result:allChat
         })
     } catch (error) {
         

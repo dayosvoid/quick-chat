@@ -16,7 +16,7 @@ const handleRegister = async(req,res)=>{
     }
  try {
     // user authentication
-    const user = await USER.findOne({email:email})
+    const user = await USER.findOne({email})
     // user authentication(validating if user info already exist)
     if(user){
         return res.status(400).json({
