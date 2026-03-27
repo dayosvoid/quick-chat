@@ -8,7 +8,7 @@ const handleCreateChat = async (req,res)=>{
     if(!user1 || 
         !user2
     ){
-        res.status(400).json({
+        return res.status(400).json({
             success:false,
             message:"Both users are required to start a chat"
         })
@@ -33,7 +33,7 @@ const handleCreateChat = async (req,res)=>{
         const savedChat =await chat.save()
 
          return res.status(200).json({
-            sucess:true,
+            success:true,
             message:"chat created successfully",
             data:savedChat
         })
