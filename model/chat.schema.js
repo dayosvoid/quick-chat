@@ -4,7 +4,7 @@ const chatSchema = new mongoose.Schema({
     members:{
         type:[
             {type:mongoose.Schema.Types.ObjectId,
-             ref:"users"}
+             ref:"user"}
         ]
     },
     lastMessage:{

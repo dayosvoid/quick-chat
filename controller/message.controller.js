@@ -2,9 +2,10 @@ const MESSAGE = require("../model/message.schema")
 const CHAT = require("../model/chat.schema")
 
 const handleMessage = async(req,res)=>{
-    const {text,chatId} = req.body
+    const {text,chatId,sender} = req.body
     if(!text ||
-        !chatId
+        !chatId ||
+        !sender
     ){
         return res.status(400).json({
             success:false,
@@ -21,14 +22,13 @@ const handleMessage = async(req,res)=>{
             lastMessage:savedMessage._id,
             $inc:{ unreadMessageCount:1}
         },
-        {new:true})
+        { returnDocument: 'after' })
 
         return res.status(201).json({
-            success:true,
-            message:"new message saved successfully",
-            text:"",
-            data:savedMessage,lastChat
-
+            success: true,
+            message: "new message saved successfully",
+            data: savedMessage,
+            lastChat
         })
     } catch (error) {
         console.log(error.message)
