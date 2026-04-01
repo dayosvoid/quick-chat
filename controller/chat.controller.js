@@ -47,8 +47,10 @@ const handleCreateChat = async (req,res)=>{
 
 const handleGetAllChat = async(req,res) =>{
     try {
-        const allChat = await CHAT.find({members:{$in:[req.user.id]}}).populate('members')
-        .sort({updatedAt: -1})
+        const allChat = await CHAT.find({ members: { $in: [req.user.id] } })
+            .populate('members')
+            .populate('lastMessage')
+            .sort({ updatedAt: -1 });
 
         if(!allChat){
             return res.status(404).json({
