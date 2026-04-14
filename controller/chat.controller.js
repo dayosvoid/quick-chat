@@ -1,5 +1,6 @@
 const CHAT = require("../model/chat.schema")
 const mongoose =require("mongoose")
+const MESSAGE = require("../model/message.schema")
 
 const handleCreateChat = async (req,res)=>{
 
@@ -72,4 +73,38 @@ const handleGetAllChat = async(req,res) =>{
     }
 }
 
-module.exports = {handleCreateChat,handleGetAllChat}
+const handleChatUpdate = async(req,res)=>{
+    const {chatId} = req.body
+    try {
+        const verifyChat = await CHAT.findById(chatId)
+
+        if(!verifyChat)
+         {
+          return res.status(404).json({
+            success:false,
+            message:"chat not found"
+          })  
+         }
+        await CHAT.findByIdAndUpdate(
+         chatId,
+         {unreadMessageCount: 0}
+         )
+
+        await MESSAGE.updateMany(
+            {chatId:chatId},
+            {read:true}
+        )
+
+        return res.status(200).json({
+            success:true,
+            message:"chat has been read and updated"
+        })
+    } catch (error) {
+        return res.status(500).json({
+             success: false,
+            message: error.message
+        })
+    }
+}
+
+module.exports = {handleCreateChat,handleGetAllChat,handleChatUpdate}
